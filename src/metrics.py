@@ -36,6 +36,7 @@ def _validate_data(data, required_columns, numeric_columns=()):
         
 """Funktioner för beräkning av nyckeltal inom e-handel."""
 
+import numpy as np
 import pandas as pd
 
 def compute_revenue(data):
@@ -45,14 +46,22 @@ def compute_revenue(data):
 
 def compute_units(data):
     """Beräknar totalt antal sålda enheter."""
+    _validate_data(data, ["units"], ["units"])
     return data["units"].sum()
 
 def compute_order_count(data):
     """Räknar antalet unika beställningar."""
+    _validate_data(data, ["order_id"])
     return data["order_id"].nunique()
 
 def compute_aov(data):
     """Beräknar genomsnittligt ordervärde."""
+    _validate_data(
+        data,
+        ["order_id", "revenue"],
+        ["revenue"]
+    )
+
     number_of_orders = compute_order_count(data)
 
     if number_of_orders == 0:
@@ -66,8 +75,14 @@ def revenue_by_group(data, column):
     _validate_data(data, [column, "revenue"], ["revenue"])
 
     return data.groupby(column)["revenue"].sum()
+
 def compute_order_statistics(data):
     """Beräknar beskrivande statistik för ordervärden."""
+    _validate_data(
+        data,
+        ["order_id", "revenue"],
+        ["revenue"]
+    )
 
     order_values = (
         data.groupby("order_id")["revenue"].sum()
@@ -82,4 +97,3 @@ def compute_order_statistics(data):
         "Första kvartilen": order_values.quantile(0.25),
         "Tredje kvartilen": order_values.quantile(0.75)
     })
-
