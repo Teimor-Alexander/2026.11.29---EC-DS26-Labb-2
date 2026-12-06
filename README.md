@@ -55,16 +55,16 @@ Projektets beräkningsfunktioner kan testas med:
 python -m unittest discover -s tests -v
 ```
 
-## Gruppmedlemmar
+## Gruppmedlemmar och ansvarsområden
 
 | Namn | Ansvarsområde |
 |---|---|
-| Claudia Ramos | Datakontroll, nyckeltal, funktioner och tester |
+| Claudia Ramos | Datahantering, nyckeltal, funktioner och tester |
 | Daniel Wardzynski | Beräkningsfunktioner och dokumentation |
-| Daniel Bergqvist | Visualiseringar |
-| Teimor Alexander Mullazadeh | Toppkategorier och analys av avvikelser |
+| Teimor Alexander Mullazadeh | Topp-3 kategorier, avvikelseanalys, visualiseringar och sammanställning av slutrapport |
 
-Ansvarsfördelningen bekräftas gemensamt innan inlämning.
+Daniel Bergqvist ingick ursprungligen i gruppen men har inte bidragit med något arbetsunderlag till slutrapporten.
+Trots kontaktförsök har ingen återkoppling mottagits. Teimor Alexander Mullazadeh har därför tagit över och genomfört visualiseringarna.
 
 ---
 # Kodfunktioner för att beräkna nyckeltal – src/metrics.py
